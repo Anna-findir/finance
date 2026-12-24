@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ваш финансовый директор — Анна</title>
+  <meta name="description" content="Финансовый директор Анна: снижаю расходы, закрываю кассовые разрывы, внедряю управленческую отчётность. Кейсы с цифрами, отзывы клиентов."/>
+  <meta name="keywords" content="финансовый директор, оптимизация расходов, управленческая отчётность, финансовый аудит, бюджетирование"/>
+  <style>
+    :root {
+      --primary-green: #1d5120;
+      --secondary-green: #e8f5e9;
+      --dark-text: #333333;
+      --light-text: #666666;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark-text);
+      background-color: var(--white);
+    }
+
+    header {
+      background-color: var(--primary-green);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+
+    .lang-switch {
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .lang-switch:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .hero .hero-sub {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 0.5rem;
+  background-color: rgba(46, 125, 50, 0.8);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      background-color: var(--secondary-green);
+      text-align: center;
+    }
+
+    .hero img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid var(--white);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      background-color: var(--white);
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: var(--primary-green);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--light-text);
+    }
+
+    .section-wrapper {
+      padding: 3rem 1rem;
+      background-color: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      color: var(--primary-green);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--secondary-green);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary-green);
+      text-align: left;
+    }
+
+    .card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-green);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--dark-text);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background-color: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .review-card p {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .review-card strong {
+      color: var(--primary-green);
+    }
+
+    .cta {
+      text-align: center;
+      padding: 3rem 1rem;
+      background-color: var(--primary-green);
+      color: var(--white);
+    }
+
+    .cta h3 {
+      margin-bottom: 1.5rem;
+    }
+
+    .cta a, .cta button {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--primary-green);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta a:hover, .cta button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .contacts {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #1b1b1b;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .contacts p {
+      margin: 0.5rem 0;
+    }
+
+    .contacts a {
+      color: var(--white);
+      margin: 0 0.5rem;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .lang-switch {
+        align-self: flex-end;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .hero {
+        padding: 2rem 1rem;
+      }
+      .hero img {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-i18n="header.title">Ваш финансовый директор</h1>
+    <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">EN</button>
+  </header>
+
+  <section class="hero">
+    <!-- ВАЖНО: замените 'photo.jpg' на имя вашего файла с фото -->
+    <img src="photo.jpg" alt="Анна, финансовый директор" />
+    <h2 data-i18n="hero.name">Анна</h2>
+    <p data-i18n="hero.desc">Профессиональный финансовый директор. Помогу выстроить прозрачную финансовую модель, оптимизировать расходы и увеличить прибыль.</p>
+    <p class="hero-sub" data-i18n="hero.sub">Снижаю расходы и закрываю кассовые разрывы — покажу на цифрах в кейсах</p>
+  </section>
+
+  <section class="section-wrapper">
+    <h2 class="section-title" data-i18n="benefits.title">Что вы получите, наняв меня</h2>
+    <div class="grid">
+      <div class="card">
+        <h4 data-i18n="benefits.model">Прозрачная финансовая модель</h4>
+        <p data-i18n="benefits.model_desc">Вы будете видеть чистую прибыль по каждому направлению ежедневно, а не раз в квартал.</p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="benefits.control">Контроль расходов и экономия</h4>
+        <p data-i18n="benefits.control_desc">Сократим ежемесячные расходы на 15–25% за счёт оптимизации закупок и автоматизации учёта.</p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="benefits.gap">Отсутствие кассовых разрывов</h4>
+        <p data-i18n="benefits.gap_desc">Внедрим платёжный календарь и контроль лимитов — деньги всегда будут на счёте в нужный день.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper">
+    <h2 class="section-title" data-i18n="cases.title">Кейсы</h2>
+    <div class="grid">
+      <div class="card">
+        <h4 data-i18n="case1.title">Розничная сеть: сократили расходы на 18% за 3 месяца</h4>
+        <p><strong data-i18n="common.task">Задача:</strong> <span data-i18n="case1.task">кассовые разрывы, непрозрачные закупки, отсутствие платёжного календаря.</span></p>
+        <p><strong data-i18n="common.solution">Решение:</strong> <span data-i18n="case1.solution">внедрили платёжный календарь, пересмотрели договоры с поставщиками, автоматизировали учёт.</span></p>
+        <p><strong data-i18n="common.result">Результат:</strong> <span data-i18n="case1.result">экономия 18% в месяц, нулевые кассовые разрывы, отчётность ежедневно.</span></p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="case2.title">Внедрение управленческой отчётности</h4>
+        <p><strong data-i18n="common.task">Задача:</strong> <span data-i18n="case2.task">собственник не видел реальной прибыли, данные собирались вручную и с задержками.</span></p>
+        <p><strong data-i18n="common.solution">Решение:</strong> <span data-i18n="case2.solution">настроили выгрузку данных из 1С, создали дашборды в Power BI, внедрили регламент отчётности.</span></p>
+        <p><strong data-i18n="common.result">Результат:</strong> <span data-i18n="case2.result">ежедневная отчётность, прозрачность по каждому направлению, рост прибыли на 12% за квартал.</span></p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="case3.title">Финансовый аудит стартапа</h4>
+        <p><strong data-i18n="common.task">Задача:</strong> <span data-i18n="case3.task">клиент терял деньги из‑за кассовых разрывов и не понимал, где именно.</span></p>
+        <p><strong data-i18n="common.solution">Решение:</strong> <span data-i18n="case3.solution">провели аудит денежных потоков, выявили неэффективные статьи расходов, предложили план финансирования.</span></p>
+        <p><strong data-i18n="common.result">Результат:</strong> <span data-i18n="case3.result">закрыли кассовый разрыв за 2 недели, избежали остановки проекта, сэкономили 15 млн ₽ за год.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper" style="background-color: var(--secondary-green);">
+    <h2 class="section-title" data-i18n="reviews.title">Что говорят клиенты</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p data-i18n="review1.text">«Анна закрыла кассовый разрыв за 2 недели — это спасло проект. Теперь отчётность ежедневная, и я вижу чистую прибыль по каждому направлению.»</p>
+        <p><strong data-i18n="review1.source">— Клиент из ритейла</strong></p>
+      </div>
+      <div class="review-card">
+        <p data-i18n="review2.text">«Внедрили платёжный календарь и контроль лимитов — теперь нет неожиданных кассовых разрывов. Прозрачность на уровне собственника.»</p>
+        <p><strong data-i18n="review2.source">— Стартап в сфере EdTech</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper">
+    <h2 class="section-title" data-i18n="about.title">О себе</h2>
+    <div class="grid">
+      <div class="card">
+        <h4 data-i18n="about.exp">10+ лет в финансах</h4>
+        <p data-i18n="about.exp_desc">Опыт в ритейле, EdTech, производстве и стартапах.</p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="about.projects">50+ проектов</h4>
+        <p data-i18n="about.projects_desc">От аудита до внедрения управленческой отчётности.</p>
+      </div>
+      <div class="card">
+        <h4 data-i18n="about.saved">200+ млн ₽ сэкономлено</h4>
+        <p data-i18n="about.saved_desc">За счёт оптимизации расходов и автоматизации учёта.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h3 data-i18n="cta.title">Получите план оптимизации финансов за 15 минут</h3>
+    <a href="tel:+79990000000" data-i18n="cta.btn">Рассчитать экономию для моего бизнеса</a>
+  </section>
+
+  <footer class="contacts">
+    <p>&copy; 2024 Ваш финансовый директор. Все права защищены.</p>
+    <p>
+      <a href="tel:+79990000000" data-i18n="contact.phone">Телефон</a> |
+      <a href="https://t.me/your_telegram" data-i18n="contact.telegram">Telegram</a> |
+      <a href="mailto:email@example.com" data-i18n="contact.email">Email</a>
+    </p>
+  </footer>
+
+  <script>
+    const translations = {
+      ru: {
+        'header.title': 'Ваш финансовый директор',
+        'hero.name': 'Анна',
+        'hero.desc': 'Профессиональный финансовый директор. Помогу выстроить прозрачную финансовую модель, оптимизировать расходы и увеличить прибыль.',
+        'hero.sub': 'Снижаю расходы и закрываю кассовые разрывы — покажу на цифрах в кейсах',
+        'benefits.title': 'Что вы получите, наняв меня',
+        'benefits.model': 'Прозрачная финансовая модель',
+        'benefits.model_desc': 'Вы будете видеть чистую прибыль по каждому направлению ежедневно, а не раз в квартал.',
+        'benefits.control': 'Контроль расходов и экономия',
+        'benefits.control_desc': 'Сократим ежемесячные расходы на 15–25% за счёт оптимизации закупок и автоматизации учёта.',
+        'benefits.gap': 'Отсутствие кассовых разрывов',
+        'benefits.gap_desc': 'Внедрим платёжный календарь и контроль лимитов — деньги всегда будут на счёте в нужный день.',
+        'cases.title': 'Кейсы',
+        'case1.title': 'Розничная сеть: сократили расходы на 18% за 3 месяца',
+        'case1.task': 'кассовые разрывы, непрозрачные закупки, отсутствие платёжного календаря.',
+        'case1.solution': 'внедрили платёжный календарь, пересмотрели договоры с поставщиками, автоматизировали учёт.',
+        'case1.result': 'экономия 18% в месяц, нулевые кассовые разрывы, отчётность ежедневно.',
+        'case2.title': 'Внедрение управленческой отчётности',
+        'case2.task': 'собственник не видел реальной прибыли, данные собирались вручную и с задержками.',
+        'case2.solution': 'настроили выгрузку данных из 1С, создали дашборды в Power BI, внедрили регламент отчётности.',
+        'case2.result': 'ежедневная отчётность, прозрачность по каждому направлению, рост прибыли на 12% за квартал.',
+        'case3.title': 'Финансовый аудит стартапа',
+        'case3.task': 'клиент терял деньги из‑за кассовых разрывов и не понимал, где именно.',
+        'case3.solution': 'провели аудит денежных потоков, выявили неэффективные статьи расходов, предложили план финансирования.',
+        'case3.result': 'закрыли кассовый разрыв за 2 недели, избежали остановки проекта, сэкономили 15 млн ₽ за год.',
+        'common.task': 'Задача:',
+        'common.solution': 'Решение:',
+        'common.result': 'Результат:',
+        'reviews.title': 'Что говорят клиенты',
+        'review1.text': '«Анна закрыла кассовый разрыв за 2 недели — это спасло проект. Теперь отчётность ежедневная, и я вижу чистую прибыль по каждому направлению.»',
+        'review1.source': '— Клиент из ритейла',
+        'review2.text': '«Внедрили платёжный календарь и контроль лимитов — теперь нет неожиданных кассовых разрывов. Прозрачность на уровне собственника.»',
+        'review2.source': '— Стартап в сфере EdTech',
+        'about.title': 'О себе',
+        'about.exp': '10+ лет в финансах',
+        'about.exp_desc': 'Опыт в ритейле, EdTech, производстве и стартапах.',
+        'about.projects': '50+ проектов',
+        'about.projects_desc': 'От аудита до внедрения управленческой отчётности.',
+        'about.saved': '200+ млн ₽ сэкономлено',
+        'about.saved_desc': 'За счёт оптимизации расходов и автоматизации учёта.',
+        'cta.title': 'Получите план оптимизации финансов за 15 минут',
+        'cta.btn': 'Рассчитать экономию для моего бизнеса',
+        'contact.phone': 'Телефон',
+        'contact.telegram': 'Telegram',
+        'contact.email': 'Email'
+      },
+      en: {
+        'header.title': 'Your CFO',
+        'hero.name': 'Anna',
+        'hero.desc': 'Professional CFO. I help build transparent financial models, optimize costs, and increase profits.',
+        'hero.sub': 'Reduce costs and close cash gaps — I’ll show the numbers in the cases',
+        'benefits.title': 'What you get by hiring me',
+        'benefits.model': 'Transparent financial model',
+        'benefits.model_desc': 'You’ll see net profit per business line daily, not quarterly.',
+        'benefits.control': 'Cost control and savings',
+        'benefits.control_desc': 'We’ll cut monthly costs by 15–25% through procurement optimization and automation.',
+        'benefits.gap': 'No cash gaps',
+        'benefits.gap_desc': 'We’ll implement a payment calendar and limit controls — money will always be in the account when needed.',
+        'cases.title': 'Cases',
+        'case1.title': 'Retail chain: reduced costs by 18% in 3 months',
+        'case1.task': 'cash gaps, non‑transparent procurement, no payment calendar.',
+        'case1.solution': 'implemented a payment calendar, renegotiated supplier contracts, automated accounting.',
+        'case1.result': '18% monthly savings, zero cash gaps, daily reporting.',
+        'case2.title': 'Management reporting implementation',
+        'case2.task': 'owner didn’t see real profit, data was collected manually and with delays.',
+        'case2.solution': 'set up data extraction from 1C, created Power BI dashboards, implemented reporting rules.',
+        'case2.result': 'daily reporting, transparency per business line, 12% profit growth per quarter.',
+        'case3.title': 'Startup financial audit',
+        'case3.task': 'client was losing money due to cash gaps and didn’t understand where.',
+        'case3.solution': 'audited cash flows, identified inefficient cost items, proposed a financing plan.',
+        'case3.result': 'closed the cash gap in 2 weeks, avoided project shutdown, saved 15 million ₽ per year.',
+        'common.task': 'Task:',
+        'common.solution': 'Solution:',
+        'common.result': 'Result:',
+        'reviews.title': 'What clients say',
+        'review1.text': '“Anna closed the cash gap in 2 weeks — it saved the project. Now we have daily reporting and I see net profit per business line.”',
+        'review1.source': '— Retail client',
+        'review2.text': '“We implemented a payment calendar and limit controls — no unexpected cash gaps now. Full transparency for the owner.”',
+        'review2.source': '— EdTech startup',
+        'about.title': 'About me',
+        'about.exp': '10+ years in finance',
+        'about.exp_desc': 'Experience in retail, EdTech, manufacturing, and startups.',
+        'about.projects': '50+ projects',
+        'about.projects_desc': 'From audit to management reporting implementation.',
+        'about.saved': '200+ million ₽ saved',
+        'about.saved_desc': 'Through cost optimization and accounting automation.',
+        'cta.title': 'Get a financial optimization plan in 15 minutes',
+        'cta.btn': 'Calculate savings for my business',
+        'contact.phone': 'Phone',
+        'contact.telegram': 'Telegram',
+        'contact.email': 'Email'
+      }
+    };
+
+    function setLanguage(lang) {
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      const switchBtn = document.getElementById('langSwitch');
+      if (switchBtn) {
+        switchBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
+        switchBtn.setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Switch to Russian');
+      }
+
+      // Обновляем URL без перезагрузки
+      const params = new URLSearchParams(window.location.search);
+      params.set('lang', lang);
+      window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+    }
+
+    function getLanguageFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang');
+      if (lang === 'en' || lang === 'ru') {
+        return lang;
+      }
+      return 'ru';
+    }
+
+    const langSwitch = document.getElementById('langSwitch');
+    if (langSwitch) {
+      langSwitch.addEventListener('click', () => {
+        const currentLang = getLanguageFromUrl();
+        const newLang = currentLang === 'ru' ? 'en' : 'ru';
+        setLanguage(newLang);
+      });
+    }
+
+    // Инициализация при загрузке
+    setLanguage(getLanguageFromUrl());
+  </script>
+</body>
+</html>
